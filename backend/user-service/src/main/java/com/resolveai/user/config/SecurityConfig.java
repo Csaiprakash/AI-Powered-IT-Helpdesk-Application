@@ -26,9 +26,11 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import com.resolveai.user.security.CustomUserDetailsService;
 import com.resolveai.user.security.JwtAuthenticationFilter;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
 
     @Bean
@@ -92,6 +94,12 @@ public class SecurityConfig {
                 ).permitAll()
 
                 .requestMatchers("/actuator/health").permitAll()
+                .requestMatchers(
+                    "/swagger-ui/**",
+                    "/swagger-ui.html",
+                    "/v3/api-docs",
+                    "/v3/api-docs/**"
+                ).permitAll()
 
                 .anyRequest().authenticated()
             )
@@ -104,21 +112,27 @@ public class SecurityConfig {
             )
 
             .exceptionHandling(exception -> exception
-                .authenticationEntryPoint(
-                    (request, response, authException) -> {
 
-                        response.setStatus(
-                            HttpServletResponse.SC_UNAUTHORIZED
-                        );
+    .authenticationEntryPoint((request, response, authException) -> {
 
-                        response.setContentType("application/json");
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType("application/json");
 
-                        response.getWriter().write(
-                            "{\"status\":401,\"message\":\"Unauthorized\"}"
-                        );
-                    }
-                )
-            )
+        response.getWriter().write(
+            "{\"status\":401,\"message\":\"Unauthorized\"}"
+        );
+    })
+
+    .accessDeniedHandler((request, response, accessDeniedException) -> {
+
+        response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+        response.setContentType("application/json");
+
+        response.getWriter().write(
+            "{\"status\":403,\"message\":\"Access Denied\"}"
+        );
+    })
+    )
 
             .formLogin(form -> form.disable())
 
