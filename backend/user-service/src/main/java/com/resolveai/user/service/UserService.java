@@ -116,8 +116,10 @@ public class UserService {
 
         UserDetails userDetails =
                 (UserDetails) authentication.getPrincipal();
+        User user = userRepository.findByEmail(userDetails.getUsername())
+        .orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
-        String token = jwtUtil.generateToken(userDetails);
+        String token = jwtUtil.generateToken(userDetails,user.getId());
 
         String role = userDetails.getAuthorities()
                 .iterator()

@@ -29,7 +29,7 @@ public class JwtUtil {
     }
 
 
-    public String generateToken(UserDetails userDetails) {
+    public String generateToken(UserDetails userDetails,Long userId) {
 
         String role = userDetails.getAuthorities()
                 .iterator()
@@ -41,6 +41,7 @@ public class JwtUtil {
         return Jwts.builder()
                 .subject(userDetails.getUsername())
                 .claim("role", role)
+                .claim("userId", userId)
                 .issuedAt(new Date(currentTime))
                 .expiration(new Date(currentTime + expiration))
                 .signWith(getSigningKey(), Jwts.SIG.HS256)
