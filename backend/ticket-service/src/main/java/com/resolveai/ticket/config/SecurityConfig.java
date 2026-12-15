@@ -22,6 +22,9 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
+import org.springframework.security.oauth2.jwt.JwtValidators;
+import com.resolveai.ticket.security.JwtClaimsValidator;
 
 @Configuration
 @EnableWebSecurity
@@ -32,12 +35,26 @@ public class SecurityConfig{
     private String secret;
 
     @Bean
-    public JwtDecoder jwtDecoder(){
+    public JwtDecoder jwtDecoder() {
+
         byte[] keyBytes = Base64.getDecoder().decode(secret);
-        SecretKey secretKey = new SecretKeySpec(keyBytes, "HmacSHA256");
-        return NimbusJwtDecoder.withSecretKey(secretKey)
-        .macAlgorithm(MacAlgorithm.HS256)
-        .build();
+
+        SecretKey secretKey =
+                new SecretKeySpec(keyBytes, "HmacSHA256");
+
+        NimbusJwtDecoder decoder =
+                NimbusJwtDecoder.withSecretKey(secretKey)
+                        .macAlgorithm(MacAlgorithm.HS256)
+                        .build();
+
+        decoder.setJwtValidator(
+                new DelegatingOAuth2TokenValidator<>(
+                        JwtValidators.createDefault(),
+                        new JwtClaimsValidator()
+                )
+        );
+
+        return decoder;
     }
 
     @Bean
