@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,10 +23,16 @@ import jakarta.validation.Valid;
 import com.resolveai.ticket.service.TicketService;
 import com.resolveai.ticket.dto.CreateTicketRequest;
 import com.resolveai.ticket.dto.TicketResponse;
+import com.resolveai.ticket.dto.UpdateTicketRequest;
+import com.resolveai.ticket.dto.TicketStatsResponse;
+import com.resolveai.ticket.enums.TicketStatus;
+import com.resolveai.ticket.enums.TicketPriority;
 import com.resolveai.ticket.security.AuthenticatedUserUtil;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @RestController
 @RequestMapping("/api/tickets")
+@SecurityRequirement(name = "bearerAuth")
 public class TicketController {
 
     private final TicketService ticketService;
@@ -34,7 +41,11 @@ public class TicketController {
         this.ticketService = ticketService;
     }
 
-    // Create Ticket
+    // ==========================================
+    // EMPLOYEE ENDPOINTS
+    // ==========================================
+
+    // 1. Create Ticket
     @PostMapping
     @PreAuthorize("hasRole('EMPLOYEE')")
     public ResponseEntity<TicketResponse> createTicket(
@@ -51,7 +62,7 @@ public class TicketController {
                 .body(response);
     }
 
-    // Retrieve Employee's Own Tickets
+    // 2. Retrieve Employee's Own Tickets
     @GetMapping("/me")
     @PreAuthorize("hasRole('EMPLOYEE')")
     public ResponseEntity<List<TicketResponse>> getMyTickets(
@@ -59,13 +70,12 @@ public class TicketController {
 
         Long userId = AuthenticatedUserUtil.getUserId(jwt);
 
-        List<TicketResponse> response =
-                ticketService.getMyTickets(userId);
-
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(
+                ticketService.getMyTickets(userId)
+        );
     }
 
-    // Retrieve Specific Owned Ticket
+    // 3. Retrieve Specific Owned Ticket
     @GetMapping("/me/{id}")
     @PreAuthorize("hasRole('EMPLOYEE')")
     public ResponseEntity<TicketResponse> getMyTicketById(
@@ -74,13 +84,12 @@ public class TicketController {
 
         Long userId = AuthenticatedUserUtil.getUserId(jwt);
 
-        TicketResponse response =
-                ticketService.getMyTicketById(id, userId);
-
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(
+                ticketService.getMyTicketById(id, userId)
+        );
     }
 
-    // Close Resolved Ticket
+    // 4. Close Resolved Ticket
     @PatchMapping("/{id}/close")
     @PreAuthorize("hasRole('EMPLOYEE')")
     public ResponseEntity<TicketResponse> closeTicket(
@@ -89,9 +98,67 @@ public class TicketController {
 
         Long userId = AuthenticatedUserUtil.getUserId(jwt);
 
-        TicketResponse response =
-                ticketService.closeTicket(id, userId);
+        return ResponseEntity.ok(
+                ticketService.closeTicket(id, userId)
+        );
+    }
 
-        return ResponseEntity.ok(response);
+    // ==========================================
+    // ADMINISTRATOR ENDPOINTS
+    // ==========================================
+
+    // 5. Retrieve All Tickets
+    @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<List<TicketResponse>> getAllTickets() {
+
+        return ResponseEntity.ok(
+                ticketService.getAllTickets()
+        );
+    }
+
+    // 6. Retrieve Specific Ticket
+    @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<TicketResponse> getTicketById(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(
+                ticketService.getTicketById(id)
+        );
+    }
+
+    // 7. Update Ticket Status, Priority and Resolution
+    @PatchMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<TicketResponse> updateTicket(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateTicketRequest request) {
+
+        return ResponseEntity.ok(
+                ticketService.updateTicket(id, request)
+        );
+    }
+
+    // 8. Filter Tickets
+    @GetMapping("/filter")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<List<TicketResponse>> filterTickets(
+            @RequestParam(required = false) TicketStatus status,
+            @RequestParam(required = false) TicketPriority priority) {
+
+        return ResponseEntity.ok(
+                ticketService.filterTickets(status, priority)
+        );
+    }
+
+    // 9. Retrieve Ticket Dashboard Statistics
+    @GetMapping("/stats")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<TicketStatsResponse> getTicketStats() {
+
+        return ResponseEntity.ok(
+                ticketService.getTicketStats()
+        );
     }
 }
