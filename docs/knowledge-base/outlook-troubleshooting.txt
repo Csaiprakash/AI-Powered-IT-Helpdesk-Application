@@ -1,0 +1,33 @@
+# ResolveAI Outlook Troubleshooting Guide
+
+Document ID: KB-003
+Category: SOFTWARE
+Version: 1.0
+
+## Common Symptoms
+
+- Outlook fails to open.
+- Emails are not synchronizing.
+- Outlook crashes repeatedly.
+- Unable to send or receive emails.
+
+## Outlook Startup Issues
+
+1. Close all running Outlook processes.
+2. Open the Windows Run dialog.
+3. Start classic Outlook in safe mode using outlook.exe /safe.
+4. If Outlook opens successfully, check for problematic add-ins.
+5. Disable unnecessary add-ins and restart Outlook normally.
+
+## Email Synchronization Issues
+
+1. Verify internet connectivity.
+2. Ensure Outlook is not operating in offline mode.
+3. Check whether the mailbox storage limit has been reached.
+4. Restart Outlook and verify synchronization.
+
+## Escalation
+
+If Outlook continues crashing, create a SOFTWARE support ticket with priority MEDIUM.
+
+Include the Outlook version, error message and troubleshooting steps already performed.

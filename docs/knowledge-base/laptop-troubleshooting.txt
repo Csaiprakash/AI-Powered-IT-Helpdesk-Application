@@ -1,0 +1,37 @@
+# ResolveAI Laptop Troubleshooting Guide
+
+Document ID: KB-004
+Category: HARDWARE
+Version: 1.0
+
+## Slow Laptop Performance
+
+1. Open Task Manager using Ctrl + Shift + Esc.
+2. Check CPU, memory and disk utilization.
+3. Close unnecessary applications.
+4. Check available disk storage.
+5. Restart the laptop.
+6. Check for approved operating system updates.
+
+If CPU utilization remains above 90 percent for more than 10 minutes during normal usage, create a hardware support ticket.
+
+## Laptop Overheating
+
+1. Place the laptop on a flat and hard surface.
+2. Ensure ventilation openings are not blocked.
+3. Close resource-intensive applications.
+4. Shut down the laptop if overheating becomes severe.
+
+Employees must not disassemble company laptops.
+
+## Battery Issues
+
+Verify that the approved power adapter is connected properly.
+
+If the battery is swollen or damaged, stop using the device and immediately contact IT support.
+
+## Escalation
+
+Create a HARDWARE support ticket for persistent performance or battery issues.
+
+Potential battery safety issues must be assigned HIGH priority.

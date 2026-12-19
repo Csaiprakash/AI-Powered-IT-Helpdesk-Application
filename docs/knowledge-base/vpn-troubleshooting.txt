@@ -1,0 +1,33 @@
+# ResolveAI Enterprise VPN Troubleshooting Guide
+
+Document ID: KB-001
+Category: NETWORK
+Version: 1.0
+
+## Common Symptoms
+
+- VPN connection timeout.
+- Authentication failure.
+- Unable to access internal applications after connecting.
+
+## VPN Connection Procedure
+
+1. Verify that the device has an active internet connection.
+2. Open the approved enterprise VPN client.
+3. Select the ResolveAI-Corporate connection profile.
+4. Authenticate using your employee account.
+5. Complete multi-factor authentication.
+
+## Troubleshooting
+
+If the connection fails, restart the VPN client and verify internet connectivity.
+
+For authentication failures, verify that your account is active and your password has not expired.
+
+If connected but unable to access internal applications, disconnect and reconnect the VPN.
+
+## Escalation
+
+If the issue persists after three connection attempts, create a NETWORK support ticket with priority MEDIUM.
+
+Include the error message, operating system and VPN client version. Never include passwords.
