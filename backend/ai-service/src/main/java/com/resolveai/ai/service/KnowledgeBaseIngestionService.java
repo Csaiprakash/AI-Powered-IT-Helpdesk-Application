@@ -6,6 +6,7 @@ import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import com.resolveai.ai.util.DocumentHashUtil;
+import org.springframework.beans.factory.annotation.Qualifier;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -22,9 +23,10 @@ public class KnowledgeBaseIngestionService {
     private final JdbcTemplate jdbcTemplate;
 
     public KnowledgeBaseIngestionService(
-            DocumentChunkingService documentChunkingService,
-            VectorStore vectorStore,
-            JdbcTemplate jdbcTemplate) {
+        DocumentChunkingService documentChunkingService,
+        @Qualifier("ingestionVectorStore")
+        VectorStore vectorStore,
+        JdbcTemplate jdbcTemplate) {
 
         this.documentChunkingService = documentChunkingService;
         this.vectorStore = vectorStore;
